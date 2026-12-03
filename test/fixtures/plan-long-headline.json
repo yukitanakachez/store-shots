@@ -1,0 +1,38 @@
+{
+  "theme": {
+    "background_from": "#1b3a5c",
+    "background_to": "#2e6f95",
+    "font": "manrope",
+    "frame": "dark"
+  },
+  "images": [
+    {
+      "index": 1,
+      "headline": "Time every single lap you run with this app",
+      "subline": "Start, stop and compare in one tap",
+      "shows": "The timer screen with a large clock and a start button."
+    },
+    {
+      "index": 2,
+      "headline": "See your laps at a glance",
+      "shows": "A list of recorded laps with split times."
+    },
+    {
+      "index": 3,
+      "headline": "Spot your personal best",
+      "subline": "Your fastest lap is highlighted",
+      "shows": "The lap list with the fastest lap marked in green."
+    },
+    {
+      "index": 4,
+      "headline": "Charts that show progress",
+      "shows": "A line chart of lap times over several runs."
+    },
+    {
+      "index": 5,
+      "headline": "Share results with friends",
+      "shows": "The share sheet with a summary card of the run."
+    }
+  ],
+  "feature_tagline": "Run smarter, lap by lap"
+}

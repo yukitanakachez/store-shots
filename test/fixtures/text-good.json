@@ -1,0 +1,12 @@
+{
+  "app_store": {
+    "subtitle": "Lap times for runners",
+    "promotional_text": "Tap for each lap, compare your splits and see your pace improve from run to run.",
+    "keywords": "running,laps,stopwatch,timer,pace,splits,training",
+    "description": "LapTimer turns your phone into a simple stopwatch for runners. Start a run, tap for each lap and watch your split times line up in a clear list. The fastest lap is highlighted so you can see your personal best at once. Charts show how your pace changes from run to run, and a summary card makes it easy to share a result with friends. "
+  },
+  "google_play": {
+    "short_description": "Simple lap timer for runners",
+    "full_description": "LapTimer turns your phone into a simple stopwatch for runners. Start a run, tap for each lap and watch your split times line up in a clear list. The fastest lap is highlighted so you can see your personal best at once. Charts show how your pace changes from run to run, and a summary card makes it easy to share a result with friends. "
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "app_store": {
+    "subtitle": "Pool laps, counted for you",
+    "promotional_text": "Count laps without tapping, see your swimming progress week by week and keep your goals within reach.",
+    "keywords": "swim,laps,pool,fitness,goals,progress,training",
+    "description": "Lapwing counts your pool laps for you, so you can keep your mind on the water. Start a swim, glide through your session and let the app keep score without any tapping. Your history shows every swim week by week, and clear goals help you build a steady habit. Progress charts make it easy to see how far you have come, on a phone or a tablet. "
+  },
+  "google_play": {
+    "short_description": "Count pool laps and track swim progress",
+    "full_description": "Lapwing counts your pool laps for you, so you can keep your mind on the water. Start a swim, glide through your session and let the app keep score without any tapping. Your history shows every swim week by week, and clear goals help you build a steady habit. Progress charts make it easy to see how far you have come, on a phone or a tablet. "
+  }
+}

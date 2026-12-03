@@ -1,0 +1,11 @@
+{
+  "theme": { "background_from": "#1273c4", "background_to": "#0b4f8a", "font": "outfit", "frame": "dark" },
+  "images": [
+    { "index": 1, "headline": "Count every pool lap", "subline": "Swim now, the app keeps score", "shows": "The live lap counter during a swim." },
+    { "index": 2, "headline": "See your history", "subline": "Every swim, week by week", "shows": "A weekly history of past swims." },
+    { "index": 3, "headline": "Set goals and keep going", "shows": "A goals screen with progress rings." },
+    { "index": 4, "headline": "Your progress on a big screen", "shows": "A tablet dashboard with swim charts." },
+    { "index": 5, "headline": "Goals with room to breathe", "shows": "The goals screen laid out for a tablet." }
+  ],
+  "feature_tagline": "Swim more, track less"
+}

@@ -1,0 +1,36 @@
+[
+  {
+    "label": "sprout-log-phone",
+    "request": "Make the store listing images for my houseplant app. Keep it calm and friendly, and stress that it never nags.",
+    "params": { "app_name": "Sprout Log", "what_it_does": "Reminds you when to water each houseplant and keeps a care history." },
+    "files": [
+      "samples/sprout-log/01-today.png",
+      "samples/sprout-log/02-plants.png",
+      "samples/sprout-log/03-plant-detail.png",
+      "samples/sprout-log/04-history.png",
+      "samples/sprout-log/05-reminders.png"
+    ]
+  },
+  {
+    "label": "lapwing-phone-and-tablet",
+    "request": "Listing images for our swim tracker, phone and tablet. Sporty and clear, for people who swim laps to stay fit.",
+    "params": { "app_name": "Lapwing", "what_it_does": "Counts your pool laps and shows your swimming progress week by week.", "brand_color": "#1273c4" },
+    "files": [
+      "samples/lapwing/phone-1-swim.png",
+      "samples/lapwing/phone-2-history.png",
+      "samples/lapwing/phone-3-goals.png",
+      "samples/lapwing/tablet-1-dashboard.png",
+      "samples/lapwing/tablet-2-goals.png"
+    ]
+  },
+  {
+    "label": "lapwing-phone-dark",
+    "request": "We launch on phones first. I want a dark, night-swim feel, and the goals screen should come across as the main reason to get the app.",
+    "params": { "app_name": "Lapwing", "what_it_does": "Counts your pool laps and shows your swimming progress week by week." },
+    "files": [
+      "samples/lapwing/phone-1-swim.png",
+      "samples/lapwing/phone-2-history.png",
+      "samples/lapwing/phone-3-goals.png"
+    ]
+  }
+]

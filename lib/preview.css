@@ -1,0 +1,10 @@
+/* The agent's own styles: layout only. Colours and fonts come from the Starwish look. */
+.ss-shots { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
+.ss-shot { margin: 0; width: 150px; }
+.ss-shot img { display: block; width: 150px; height: auto; border: 1px solid var(--slate); border-radius: 6px; }
+.ss-shot figcaption { margin-top: 6px; font-size: 0.85em; color: var(--slate); overflow-wrap: anywhere; }
+.ss-feature img { display: block; width: 100%; max-width: 480px; height: auto; border: 1px solid var(--slate); border-radius: 6px; }
+.ss-meta { color: var(--slate); }
+.ss-value { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ss-count { display: block; color: var(--slate); font-size: 0.85em; }
+.ss-gap { margin-top: 24px; }

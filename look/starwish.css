@@ -1,0 +1,346 @@
+/*
+ * The Starwish look, for a light page: graph paper, torn paper, taped index cards, the gold star. See LOOK.md.
+ * Styled after starwish.ing, with the values of Repo Card's approved preview page.
+ */
+:root {
+  color-scheme: light;
+  --ink: #0e1726;
+  --slate: #64748b;
+  --blue: #2f5bff;
+  --paper-bg: #f5f7fb;
+  --grid: rgba(47, 91, 255, 0.09);
+  --grid-major: rgba(47, 91, 255, 0.14);
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--paper-bg);
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* ---------- page: graph paper ---------- */
+.sw {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--paper-bg);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
+}
+
+/* A torn-paper edge, used under the header and on top of the footer. */
+.sw-head,
+.sw-foot {
+  --tear: polygon(
+    0 0, 100% 0, 100% calc(100% - 6px), 97% 100%, 94% calc(100% - 5px), 90% calc(100% - 1px), 86% calc(100% - 7px),
+    82% calc(100% - 2px), 78% calc(100% - 6px), 73% 100%, 69% calc(100% - 5px), 64% calc(100% - 1px), 60% calc(100% - 8px),
+    55% calc(100% - 2px), 51% calc(100% - 6px), 46% 100%, 42% calc(100% - 7px), 37% calc(100% - 2px), 33% calc(100% - 5px),
+    28% 100%, 24% calc(100% - 7px), 19% calc(100% - 1px), 15% calc(100% - 6px), 10% calc(100% - 2px), 6% calc(100% - 7px),
+    3% calc(100% - 1px), 0 calc(100% - 5px)
+  );
+}
+
+/* ---------- header ---------- */
+.sw-head {
+  position: relative;
+  z-index: 2;
+  background: #eef1f6;
+  clip-path: var(--tear);
+  padding-bottom: 8px;
+  filter: drop-shadow(0 1px 0 rgba(14, 23, 38, 0.6));
+}
+.sw-head-in {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 24px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sw-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.sw-star {
+  width: 26px;
+  height: 26px;
+  filter: drop-shadow(0 1px 1px rgba(160, 110, 20, 0.35));
+}
+.sw-pill {
+  font-weight: 600;
+  font-size: 15px;
+  color: white;
+  background: var(--blue);
+  padding: 9px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 1px 0 rgba(14, 23, 38, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.sw-pill:hover {
+  background: #2349e6;
+}
+
+/* ---------- main ---------- */
+.sw-main {
+  flex: 1;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 44px 24px 72px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+/* The column would stretch these across it. */
+.sw-main > .sw-button,
+.sw-main > .sw-pill {
+  align-self: flex-start;
+}
+.sw-intro {
+  text-align: center;
+  margin-bottom: 12px;
+}
+.sw-kicker {
+  margin: 0 0 8px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--blue);
+}
+.sw-intro h1 {
+  margin: 0;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: clamp(36px, 5vw, 54px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.sw-lede {
+  margin: 14px auto 0;
+  max-width: 34rem;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--slate);
+}
+
+/* ---------- index cards ---------- */
+.paper {
+  position: relative;
+  /* The grain of the paper is a small SVG picture of noise, in base64. */
+  background:
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNjAnIGhlaWdodD0nMTYwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdmFsdWVzPScwIDAgMCAwIDAgIDAgMCAwIDAgMCAgMCAwIDAgMCAwICAwIDAgMCAwLjA1IDAnLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJyBmaWx0ZXI9J3VybCgjbiknLz48L3N2Zz4="),
+    #fbfbfd;
+  border-radius: 3px;
+  padding: 22px 22px 20px;
+  box-shadow: 0 1px 1px rgba(14, 23, 38, 0.06), 0 10px 24px -8px rgba(14, 23, 38, 0.16);
+}
+.paper:nth-child(1 of .paper) { rotate: -0.6deg; }
+.paper:nth-child(2 of .paper) { rotate: 0.4deg; }
+.paper:nth-child(3 of .paper) { rotate: -0.3deg; }
+.tape {
+  position: absolute;
+  top: -10px;
+  left: 28px;
+  width: 64px;
+  height: 20px;
+  background: rgba(176, 186, 246, 0.72);
+  rotate: -4deg;
+  box-shadow: 0 1px 1px rgba(14, 23, 38, 0.06);
+}
+.tape.t2 { left: auto; right: 34px; rotate: 3deg; }
+.tape.t3 { left: 46%; rotate: -2deg; }
+.paper h2 {
+  margin: 0 0 10px;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.paper-text {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--slate);
+}
+.rows {
+  margin: 0;
+}
+.rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-top: 1px solid rgba(14, 23, 38, 0.07);
+  font-size: 15px;
+}
+.rows > div:first-child {
+  border-top: 0;
+}
+.rows dt {
+  color: var(--slate);
+}
+.rows dd {
+  margin: 0;
+  font-weight: 500;
+  text-align: right;
+}
+.rows a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+.mono {
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-size: 14px;
+}
+
+/* The dark command bar from the Starwish homepage, one row per step. */
+.cmd {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  background: #172033;
+  color: #e7ebf3;
+  border-radius: 10px;
+  padding: 9px 9px 9px 12px;
+  margin-top: 8px;
+  box-shadow: 0 1px 0 rgba(14, 23, 38, 0.2);
+}
+.cmd-label {
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-size: 12px;
+  color: #8c99b3;
+}
+.cmd code {
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cmd-copy {
+  font: 600 12px 'Inter', sans-serif;
+  color: white;
+  background: var(--blue);
+  border: 0;
+  border-radius: 7px;
+  padding: 7px 10px;
+  cursor: pointer;
+  min-width: 62px;
+}
+.cmd-copy:hover {
+  background: #2349e6;
+}
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.file {
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #eef1f8;
+  border: 1px solid rgba(14, 23, 38, 0.08);
+}
+
+/* ---------- footer: blue torn paper ---------- */
+.sw-foot {
+  clip-path: polygon(
+    0 6px, 3% 0, 7% 5px, 11% 1px, 16% 7px, 20% 2px, 25% 6px, 29% 0, 34% 5px, 38% 1px, 43% 7px, 47% 2px, 52% 6px, 56% 0,
+    61% 5px, 65% 1px, 70% 7px, 74% 2px, 79% 6px, 83% 0, 88% 5px, 92% 1px, 96% 6px, 100% 2px, 100% 100%, 0 100%
+  );
+  background: linear-gradient(180deg, #b9d2f2, #a7c4ec);
+  color: var(--ink);
+}
+.sw-foot-in {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 44px 24px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.sw-foot h2 {
+  margin: 0 0 6px;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: -0.03em;
+}
+.sw-foot p {
+  margin: 0;
+  max-width: 34rem;
+  color: #3b4a63;
+  line-height: 1.5;
+}
+.sw-button {
+  flex-shrink: 0;
+  font-weight: 600;
+  font-size: 16px;
+  color: white;
+  background: var(--blue);
+  padding: 13px 22px;
+  border-radius: 12px;
+  text-decoration: none;
+  box-shadow: 0 2px 0 #1d3fc4, 0 10px 20px -8px rgba(47, 91, 255, 0.6);
+}
+.sw-button:hover {
+  background: #2349e6;
+}
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 860px) {
+  .sw-foot-in {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paper,
+  .tape {
+    rotate: none;
+  }
+}
+
+/* ---------- the plain view: for a picture that must not carry the look (the address ends in #plain) ---------- */
+.sw-plain {
+  background: #fff;
+}
+.sw-plain .sw {
+  background-color: #fff;
+  background-image: none;
+}
+/* A card lies flat. The second selector is there to outrank the rules that tilt the first three cards. */
+.sw-plain .paper,
+.sw-plain .paper:nth-child(n of .paper) {
+  rotate: none;
+  background: #fff;
+  border: 1px solid rgba(14, 23, 38, 0.12);
+  box-shadow: none;
+}
+.sw-plain .sw-head,
+.sw-plain .sw-foot,
+.sw-plain .tape,
+.sw-plain .sw-star {
+  display: none;
+}

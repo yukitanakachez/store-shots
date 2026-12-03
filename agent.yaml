@@ -1,0 +1,94 @@
+# Store Shots
+# price and max_response_time are chosen last, from measured runs: leave them TODO until then.
+# Local runs (local/run-job.mjs) set AGENT_CLAUDE_PLAN=1 themselves and use the Claude plan in place of any
+# Anthropic key. Never set that variable here: Starwish runs must use the keys below.
+name: store-shots
+display_name: Store Shots
+version: 0.1.0
+description: >-
+  Turns 3 to 8 raw screenshots of your own app into finished App Store and Google Play listing images. Each screenshot is set in a plain device frame on a background that matches your app, under a short written headline, and exported in the exact pixel sizes the stores ask for: iPhone 6.9" and 6.5", Google Play phone and the Google Play feature graphic, plus iPad 13" and Google Play tablet when you also send tablet screenshots. You also get the store text (subtitle, promotional text, keywords, short and full description) written within each store's character limits, and a preview page of the whole listing. One request covers one app, portrait screenshots and English text.
+price: 700
+max_response_time: 3m
+harness:
+  run: node agent.mjs
+  install: npm ci --omit=dev
+  credentials:
+    # @anthropic-ai/sdk 1.x sends an API key as "Authorization: Bearer", not x-api-key.
+    ANTHROPIC_API_KEY: { hosts: [ api.anthropic.com ], header: "Authorization: Bearer {value}" }
+# The scripts under scripts/ run on the workspace machine through run_command and need the same packages.
+workspace:
+  install: npm ci --omit=dev
+tools: []
+inputs:
+  description: >-
+    3 to 8 portrait screenshots of your own app as PNG, JPEG or WebP files, at least 3 of them from a phone (tablet screenshots are optional and get their own image sets). The images are used in file-name order. Give the app's name and one line on what it does in the params. The request text may add direction, such as the mood, what to stress or who the app is for.
+  files:
+    - accept: [ image/png, image/jpeg, image/webp ]
+      min_count: 3
+      max_count: 8
+  params:
+    type: object
+    properties:
+      app_name:
+        type: string
+        minLength: 1
+        maxLength: 30
+        description: The app's name as it will show in the stores (30 characters at most).
+      what_it_does:
+        type: string
+        minLength: 10
+        maxLength: 200
+        description: One line on what the app does and for whom.
+      brand_color:
+        type: string
+        pattern: "^#[0-9a-fA-F]{6}$"
+        description: "Optional. The app's main colour as a hex code such as #2f8f4e. Left out, it is read from the screenshots."
+    required: [ app_name, what_it_does ]
+    additionalProperties: false
+outputs:
+  description: >-
+    store-shots.zip holds every listing image as a PNG in a folder per store and size, with the store text. preview.html shows the whole listing on one page, store-text.md is the listing text with its character counts, overview.png shows the raw screenshots beside the finished ones, and result.md says what was made and holds the checks read back from the files.
+  files:
+    - name: result.md
+      type: text/markdown
+      required: true
+    - name: store-shots.zip
+      type: application/zip
+      required: true
+    - name: preview.html
+      type: text/html
+      required: true
+    - name: store-text.md
+      type: text/markdown
+      required: true
+    - name: overview.png
+      type: image/png
+      required: true
+tests:
+  - name: phone-app-five-screenshots
+    request: "Make the store listing images for my houseplant app. Keep it calm and friendly, and stress that it never nags."
+    params:
+      app_name: "Sprout Log"
+      what_it_does: "Reminds you when to water each houseplant and keeps a care history."
+    input:
+      - ./samples/sprout-log/01-today.png
+      - ./samples/sprout-log/02-plants.png
+      - ./samples/sprout-log/03-plant-detail.png
+      - ./samples/sprout-log/04-history.png
+      - ./samples/sprout-log/05-reminders.png
+    must: >-
+      The output includes result.md, store-shots.zip, preview.html, store-text.md and overview.png (other files may be listed too). The evidence in result.md lists zip entries that include 5 PNG files under app-store/iphone-6.9/, 5 under app-store/iphone-6.5/, 5 under google-play/phone/ and google-play/feature-graphic.png, contains a Headlines (5): list with one headline line for each of the 5 screenshots, and shows no check marked FAIL.
+  - name: phone-and-tablet-screenshots
+    request: "Listing images for our swim tracker, phone and tablet. Sporty and clear, for people who swim laps to stay fit."
+    params:
+      app_name: "Lapwing"
+      what_it_does: "Counts your pool laps and shows your swimming progress week by week."
+      brand_color: "#1273c4"
+    input:
+      - ./samples/lapwing/phone-1-swim.png
+      - ./samples/lapwing/phone-2-history.png
+      - ./samples/lapwing/phone-3-goals.png
+      - ./samples/lapwing/tablet-1-dashboard.png
+      - ./samples/lapwing/tablet-2-goals.png
+    must: >-
+      The output includes result.md, store-shots.zip, preview.html, store-text.md and overview.png (other files may be listed too). The evidence in result.md lists zip entries that include 3 PNG files under app-store/iphone-6.9/, 3 under google-play/phone/, 2 under app-store/ipad-13/ and 2 under google-play/tablet-10/, and shows no check marked FAIL. result.md names the app Lapwing.
